@@ -74,13 +74,13 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 
 <br/>
 
-2. #### Sentinel Dev Log Tailor 에서 로그가 보이지 않아요.
+#### 3. Sentinel Dev Log Tailor 에서 로그가 보이지 않아요.
 
 토큰을 다시 한번 확인해 주세요 :)
 
 <br/>
 
-3. #### 어디서부터 시작해야 하죠?
+#### 3. 어디서부터 시작해야 하죠?
 
 <br/>
 
