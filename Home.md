@@ -55,9 +55,9 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 - [Mixpanel: JS](https://github.com/mixpanel/mixpanel-js/blob/master/LICENSE)
 - [JSnappy (for prior to Rake 0.3)](https://code.google.com/p/jsnappy/source/browse/trunk/LICENCE.txt)
 
-### FAQ
-
 <br/>
+
+### FAQ
 
 #### 1. 개발환경과 라이브환경은 어떻게 다른가요?
 
