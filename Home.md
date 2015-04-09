@@ -43,11 +43,6 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 [Rake JS API Usage]()  
 [Rake JS Example Project]()
 
-(4) Java
-
-[Rake Java API Usage]()  
-[Rkae Java Example Project]()
-
 <br/>
 
 ### License
