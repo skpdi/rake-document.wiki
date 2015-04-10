@@ -113,6 +113,7 @@ public class MainActivity extends ActionBarActivity {
 
 #### Static Methods
 
+  
 - `public static RakeAPI getInstance(Context ctx, String token, boolean willFlushIntoDevServer)`
 
 `token`: **Rake** 토큰
@@ -128,10 +129,19 @@ public class MainActivity extends ActionBarActivity {
 
 `enableLogging`: 로그캣에 로그를 남길것인지(`true`) 의 여부
 
+<br/>
+
 #### Instance Methods
 
+  
 - `public void track(JSONObject shuttle)`
+
+<br/>
+
 - `public void flush()`
+
+<br/>
+
 - `public void registerSuperProperties(JSONObject superProperties)`
 
 **SuperProperty** 란 앱 내에서 매번 전달되는 필드를 지칭하는 단어입니다. 매번 전달해야하고, 그 값이 같다면 인자로 넘기기 귀찮기 때문에 이 `registerSuperProperties` 메소드를 이용해서 자동으로 전송되도록 할 수 있습니다. 
