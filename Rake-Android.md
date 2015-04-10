@@ -114,12 +114,21 @@ public class MainActivity extends ActionBarActivity {
 #### Static Methods
 
 - `public static RakeAPI getInstance(Context ctx, String token, boolean willFlushIntoDevServer)`
+
+`token`: **Rake** 토큰입니다.
+`willFlushIntoDevServer`: 개발로그 수집서버로 전송할 것인지(`true`) 라이브 서버로 전송할 것인지(`false`) 를 나타냅니다.
+
 - `public static void setFlushInterval(Context ctx, long milliseconds)`
 - `public static void setDebug(boolean enableLogging)`
+
+`enableLogging`: 로그캣에 로그를 남길것인지(`true`) 의 여부를 나타냅니다.
 
 #### Instance Methods
 
 - `public void track(JSONObject shuttle)`
+
+`shuttle`
+
 - `public void flush()`
 - `public void registerSuperProperties(JSONObject superProperties)`
 - `public void registerSuperPropertiesOnce(JSONObject superProperties)`
