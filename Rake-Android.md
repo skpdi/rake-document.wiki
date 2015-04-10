@@ -113,15 +113,15 @@ public class MainActivity extends ActionBarActivity {
 
 #### Static Methods
 
-- `public static RakeAPI getInstance(Context ctx, String token, boolean willFlushIntoDevServer)`
+(1) `public static RakeAPI getInstance(Context ctx, String token, boolean willFlushIntoDevServer)`
 
-`token`: **Rake** 토큰입니다.
-`willFlushIntoDevServer`: 개발로그 수집서버로 전송할 것인지(`true`) 라이브 서버로 전송할 것인지(`false`) 를 나타냅니다.
+- `token`: **Rake** 토큰입니다.
+- `willFlushIntoDevServer`: 개발로그 수집서버로 전송할 것인지(`true`) 라이브 서버로 전송할 것인지(`false`) 를 나타냅니다.
 
-- `public static void setFlushInterval(Context ctx, long milliseconds)`
-- `public static void setDebug(boolean enableLogging)`
+(2) `public static void setFlushInterval(Context ctx, long milliseconds)`
+(3) `public static void setDebug(boolean enableLogging)`
 
-`enableLogging`: 로그캣에 로그를 남길것인지(`true`) 의 여부를 나타냅니다.
+- `enableLogging`: 로그캣에 로그를 남길것인지(`true`) 의 여부를 나타냅니다.
 
 #### Instance Methods
 
