@@ -20,9 +20,11 @@
 
 ### Usage
 
-**Rake** 는 **Sentinel-Shuttle** 과 같이 사용됩니다. **Shuttle** 은 로그 디자이너가 정의한 포맷에 맞게끔 로그를 남길 수 있도록 도와주는 *POJO* (= *DTO*, *VO*) 입니다. **Rake Token** 은 **Shuttle** 마다 발급되기때문에, **Shuttle** 이 없으면 **Rake** 를 사용할 수 없습니다. **Sentinel-Shuttle** 과 관련된 내용은 [TODO: 여기로]()
+**Rake** 는 **Sentinel-Shuttle** 과 같이 사용됩니다. **Shuttle** 은 로그 디자이너가 정의한 포맷에 맞게끔 로그를 남길 수 있도록 도와주는 *POJO* (= *DTO*, *VO*) 입니다. **Rake** 에서 사용하는 **Token** 은 **Shuttle** 마다 하나씩 발급받기 때문에, **Shuttle** 없이는 **Rake** 를 사용할 수 없습니다. 
 
-1. **Sentinel-Shuttle** `jar` 파일을 센티넬 사이트에서 다운받고 **Rake-Android** 최신버전 [rake-android-0.3.14.jar](https://github.com/sentinel-rake/rake-android/raw/master/release/jar/rake-android-0.3.14.jar) 을 다운받아서 클래스패스에 추가합니다.
+만약 **Sentinel-Shuttle** 과 관련된 내용은 [여기](https://github.com/sentinel-rake/sentinel-document/wiki/Sentinel-Shuttle)를 참조해주세요.
+
+1. **Sentinel-Shuttle** `jar` 파일을 *Sentinel* 사이트에서 다운받고 **Rake-Android** 최신버전 [rake-android-0.3.14.jar](https://github.com/sentinel-rake/rake-android/raw/master/release/jar/rake-android-0.3.14.jar) 을 다운받아서 클래스패스에 추가합니다.
 
 2. 로그를 남기고자 하는 액티비티에서 다음처럼 사용합니다. 주석을 참조해주세요.
 
@@ -32,43 +34,58 @@ public class MainActivity extends ActionBarActivity {
     // 개발중인 앱이라면, 반드시 개발용 토큰을 사용해야 합니다.
     private final static String rakeToken = "";
 
-    // 
+    // 로그를 개발로그 수집서버로 전송할것인지(true), 
+    // 라이브로그 수집서버로 전송할 것인지(false) 를 선택해주세요.
+    // 마찬가지로 개발앱이라면 반드시 개발로그 수집서버로 전송되야 합니다.
     private final static Boolean willFlushIntoDevServer = true;
+
     private RakeAPI rake = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        // Rake 인스턴스를 `getInstance` 메소드로 얻습니다. (싱글톤)
         rake = RakeAPI.getInstance(this, rakeToken, willFlushIntoDevServer);
 
-
-        // button to track a log.
+        // 누르면 `track` 을 실행하는 버튼입니다.
         Button btnTrack = (Button) findViewById(R.id.btnTrack);
         btnTrack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // initialize shuttle
+
+                // 로그를 만들기 위해 Shuttle 을 생성하고
                 AppSampleSentinelShuttle shuttle = new AppSampleSentinelShuttle();
 
-                // shuttle provides a logging method per action.
-                // let action name is 'action4'
+                
+                /* Shuttle 에 로그 필드를 채워 넣습니다. 
+                   이 예제에서 사용된 액션은 `action4` 이기 때문에
+                   Shuttle 이 제공하는 setBodyOfaction4 메소드를 이용했습니다. 
+
+                   shuttle.field1("field1 value").field3("field3 value) 등의 체이닝을 이용할 수도 있지만,
+                   로그를 실수로 빼먹을수도 있기 때문에
+                   Shuttle 이 제공하는 setBodyOf 메소드를 이용하길 **강력히** 권장합니다.
+                */ 
                 shuttle.setBodyOfaction4("field1 value", "field3 value", "field4 value");
 
-                // track a log. log will be saved into SQLite (local storage)
+                // 로그가 제대로 작성되었는지 Shuttle 이 제공하는 `toJSONString()` 을 이용해 확인할 수 있습니다.
                 Log.d("shuttle string", shuttle.toJSONString());
+       
+                // 로컬 스토리지(SQLite) 에 로그를 저장합니다. 이 로그는 스케쥴러에 의해 자동으로 flush 되거나
                 rake.track(shuttle.toJSONObject());
 
-                // if you need to send a log immediately, flush a log after tracking
+                // 필요에 따라 직접 flush 할 수 있습니다 (real-time)
                 // rake.flush();
             }
         });
 
-        // button to flush log.
+        // `flush` 를 위한 버튼입니다.
         Button btnFlush = (Button) findViewById(R.id.btnFlush);
         btnFlush.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // `track` 되어 로컬 스토리지에 저장된 로그를 서버로 전송합니다.
                 rake.flush();
             }
         });
@@ -76,14 +93,14 @@ public class MainActivity extends ActionBarActivity {
 
     @Override
     protected void onStop() {
-        // you can flush tracked logs in onStop() according to your flushing policy
+        // 앱이 백그라운드로 들어간다면, 로그를 전송하길 권장합니다.
         rake.flush();
         super.onStop();
     }
 
     @Override
     protected void onDestroy() {
-        // you must flush tracked logs in onDestroy().
+        // 최소한 앱이 종료되기 전에는 반드시 로그를 전송해야 합니다.
         rake.flush();
         super.onDestroy();
     }
