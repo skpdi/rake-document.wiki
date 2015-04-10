@@ -115,20 +115,59 @@ public class MainActivity extends ActionBarActivity {
 
 - `public static RakeAPI getInstance(Context ctx, String token, boolean willFlushIntoDevServer)`
 
-> `token`: **Rake** 토큰입니다.  
-`willFlushIntoDevServer`: 개발로그 수집서버로 전송할 것인지(`true`) 라이브 서버로 전송할 것인지(`false`) 를 나타냅니다.
+`token`: **Rake** 토큰
+`willFlushIntoDevServer`: 개발로그 수집서버로 전송할 것인지(`true`) 라이브 서버로 전송할 것인지(`false`)
+
+<br/>
 
 - `public static void setFlushInterval(Context ctx, long milliseconds)`
-(3) `public static void setDebug(boolean enableLogging)`
 
-- `enableLogging`: 로그캣에 로그를 남길것인지(`true`) 의 여부를 나타냅니다.
+<br/>
+
+- `public static void setDebug(boolean enableLogging)`
+
+`enableLogging`: 로그캣에 로그를 남길것인지(`true`) 의 여부
 
 #### Instance Methods
 
 - `public void track(JSONObject shuttle)`
 - `public void flush()`
 - `public void registerSuperProperties(JSONObject superProperties)`
+
+**SuperProperty** 란 앱 내에서 매번 전달되는 필드를 지칭하는 단어입니다. 매번 전달해야하고, 그 값이 같다면 인자로 넘기기 귀찮기 때문에 이 `registerSuperProperties` 메소드를 이용해서 자동으로 전송되도록 할 수 있습니다. 
+
+이 메소드는 `JSONObject` 를 순회하면서 `Key`, `Value` 를 얻어 **RakeAPI** 에 등록하고, 이후에 `track` 될 때 마다 이 값들을 자동으로 기록합니다. 같은 `Key` 에 대해 여러번 요청하면, 덮어씌워지기 때문에 (*overwrite*) 여러번 호출하더라도 한번만 세팅하길 원한다면 `registerSuperPropertiesOnce` 를 이용하면 됩니다. 아래는 사용 예제입니다.
+
+```java
+JSONObject jsonObj = new JSONObject();
+jsonObj.put("userId", "10491940");
+rake.registerSuperProperties(jsonObj); // 항상 모든 로그에 자동으로 추가됩니다.
+
+JSONObject jsonObj2 = new JSONObject();
+jsonObj2.put("purchaseId", "pc-1029ADZ");
+jsonObj2.put("currentPage", "Card List");
+
+// track()함수 호출시 jsonObj2 는 물론 SuperProperty 로 지정한 jsonObj2 도 저장됩니다.
+rake.track(jsonObj2);  
+```
+
+<br/>
+
 - `public void registerSuperPropertiesOnce(JSONObject superProperties)`
+
+`registerSuperProperties` 와 같습니다. 다만, 이미 넣어진 값에 대해서 덮어쓰지 않습니다. (*don't overwrite*)
+
+<br/>
+
 - `public void unregisterSuperProperties(String key)`
+
+`Key` 를 받아 해당하는 *Super Property* 를 제거합니다.
+
+<br/>
+
 - `public synchronized void clearSuperProperties()`
+
+모든 *Super Property* 를 제거합니다.
+
+<br/>
 
