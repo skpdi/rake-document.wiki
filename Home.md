@@ -39,10 +39,10 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 [Rake iPhone API Usage](https://github.com/sentinel-rake/rake-document/wiki/2.-Rake-iPhone)  
 [Rake iPhone Example Project](https://github.com/sentinel-rake/rake-iphone-example)
 
-(3) Javascript (Web)
+(3) Web (Javascript)
 
-[Rake JS API Usage]()  
-[Rake JS Example Project]()
+[Rake Web API Usage](https://github.com/sentinel-rake/rake-document/wiki/3.-Rake-Web)  
+[Rake Web Example Project](https://github.com/sentinel-rake/rake-web-example)
 
 <br/>
 
