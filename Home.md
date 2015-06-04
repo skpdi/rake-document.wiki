@@ -11,6 +11,8 @@
 
 Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전송하는 것을 도와주는 클라이언트 라이브러리입니다. 한 블럭의 코드를 넣는것만으로도 쉽게 로그를 전송할 수 있습니다. 오픈소스인 [Mixpanel](https://github.com/mixpanel) 을 필요한만큼 수정하여 제작하였습니다.
 
+혹시 **Sentinel Shuttle** 을 찾아오셨다면, [Shuttle API Document](https://github.com/skpdi/sentinel-document/wiki/Sentinel-Shuttle) 를 확인해주세요.
+
 <br/>
 
 ### 왜 Rake 를 써야 하나요?
