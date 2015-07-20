@@ -77,23 +77,28 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 |App / Web|base_time|string|단말 기준 서울 시각|20150816231055760|
 |App / Web|local_time|string|단말 기준 지역 시각|20150916231055760|
 |App / Web|recv_time|string|서버 기준 입수 시각|20150716231055760|
+|App / Web|os_name|string|OS 이름||
+|App / Web|os_verion|string|OS 버전||
+|App / Web|resolution|string|화면 해상도 (width * height)||
+|App / Web|screen_width|string|화면 가로 크기||
+|App / Web|screen_height|string|화면 세로 크기||
+|App / Web|rake_lib|string|Rake Platform|web, android, iphone 중 1|
+|App / Web|rake_lib_version|string|Rake Library 버전||
+|App / Web|ip|string|IP||
+|App / Web|recv_host|string|로그 입수 서버 이름||
+|App / Web|token|string|Rake Token|20150716231055760|
+|App / Web|log_version|string|로그 스키마 버전(구글 시트)|15.06.23:1.5.29:9|
+|App|app_version|string|Application Version||
+|App|carrier_name|string|통신사||
+|App|network_type|string|와이파이 사용 여부|WIFI, NOT WIFI, UNKNOWN 중 1|
+|App|language_code|string|언어 코드||
 |App|device_id|string|기기 고유 ID||
 |App|devic_model|string|기기 모델 명|SNM-4105|
-|App / Web|os_name|string|OS 이름||
-|App / Web|os_verion|string|OS 버전|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
- 
-
+|Web|browser_name|string|단말 기준 서울 시각|20150716231055760|
+|Web|browser_version|string|단말 기준 서울 시각|20150716231055760|
+|Web|referrer|string|단말 기준 서울 시각|20150716231055760|
+|Web|url|string|단말 기준 서울 시각|20150716231055760|
+|Web|document_title|string|단말 기준 서울 시각|20150716231055760| 
 
 <br/>
 
