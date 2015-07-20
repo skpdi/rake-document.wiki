@@ -77,10 +77,10 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 |App / Web|base_time|string|단말 기준 서울 시각|20150816231055760|
 |App / Web|local_time|string|단말 기준 지역 시각|20150916231055760|
 |App / Web|recv_time|string|서버 기준 입수 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
-|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App|device_id|string|기기 고유 ID||
+|App|devic_model|string|기기 모델 명|SNM-4105|
+|App / Web|os_name|string|OS 이름||
+|App / Web|os_verion|string|OS 버전|20150716231055760|
 |App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
 |App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
 |App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
