@@ -73,6 +73,7 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 아래 나열된 필드들은 플랫폼에 따라서 Rake 에서 자동수집 합니다.
 
 |Platform|Field Name|Hive Table Type|Description|Example|
+|---|---|---|---|---|---|
 |App / Web|base_time|string|단말 기준 서울 시각|20150816231055760|
 |App / Web|local_time|string|단말 기준 지역 시각|20150916231055760|
 |App / Web|recv_time|string|서버 기준 입수 시각|20150716231055760|
