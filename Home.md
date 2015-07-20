@@ -62,7 +62,13 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 
 ### FAQ
 
-#### 1. 개발환경과 라이브환경은 어떻게 다른가요?
+#### 1. Sentinel Dev Log Tailor 에서 로그가 보이지 않아요.
+
+- `track`, `flush` 호출시 Server Response 를 확인해주세요. `-1` 이면 토큰값이 잘못된 경우입니다. 
+
+<br/>
+
+#### 2. 개발환경과 라이브환경은 어떻게 다른가요?
 
 짧게 요약하자면
 
@@ -76,14 +82,3 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 **반드시 토큰과 세팅을 릴리즈/개발용으로 맞추어 주세요.**
 
 <br/>
-
-#### 3. Sentinel Dev Log Tailor 에서 로그가 보이지 않아요.
-
-토큰을 다시 한번 확인해 주세요 :)
-
-<br/>
-
-#### 3. 어디서부터 시작해야 하죠?
-
-<br/>
-
