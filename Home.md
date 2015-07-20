@@ -68,7 +68,63 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 
 <br/>
 
-#### 2. 개발환경과 라이브환경은 어떻게 다른가요?
+#### 2. 구글 시트에서, 어떤 필드들이 자동수집 컬럼인가요?
+
+아래 나열된 필드들은 플랫폼에 따라서 Rake 에서 자동수집 합니다.
+
+|Platform|Field Name|Hive Table Type|Description|Example|
+|App / Web|base_time|string|단말 기준 서울 시각|20150816231055760|
+|App / Web|local_time|string|단말 기준 지역 시각|20150916231055760|
+|App / Web|recv_time|string|서버 기준 입수 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+|App / Web|base_time|string|단말 기준 서울 시각|20150716231055760|
+ 
+
+
+<br/>
+
+#### 3. Device ID 는 어떤 값을 수집하나요?
+
+1. Android 
+
+`Settings.Secure.ANDROID_ID`
+
+> A 64-bit number (as a hex string) that is randomly generated when the user first sets up the device and should remain constant for the lifetime of the user's device. The value may change if a factory reset is performed on the device.
+
+[참조 - Settings.Secure](http://developer.android.com/reference/android/provider/Settings.Secure.html#ANDROID_ID)
+
+디바이스 공장 초기화를 하면 값이 변경됩니다.
+
+2. iPhone
+
+`UIDevice.identifierForVendor` (IDFV)
+
+> An alphanumeric string that uniquely identifies a device to the app's vendor. (read-only)Edit
+
+[참조 - UIDevice.identiferForVender](https://developer.apple.com/library/ios/documentation/uikit/reference/UIDevice_Class/Reference/UIDevice.html#//apple_ref/occ/instp/UIDevice/identifierForVendor)
+
+Vendor에 대해 기기별로 유니크한 값을 돌려줍니다. (e.g package `com.skplanet..` 의 앱에 대해서만 같은 값을 리턴함)
+
+3. Web
+
+수집하지 않습니다.
+
+
+<br/>
+#### 4. 개발환경과 라이브환경은 어떻게 다른가요?
 
 짧게 요약하자면
 
