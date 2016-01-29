@@ -94,11 +94,11 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 |App|language_code|string|언어 코드||
 |App|device_id|string|기기 고유 ID||
 |App|devic_model|string|기기 모델 명|SNM-4105|
-|Web|browser_name|string|단말 기준 서울 시각|20150716231055760|
-|Web|browser_version|string|단말 기준 서울 시각|20150716231055760|
-|Web|referrer|string|단말 기준 서울 시각|20150716231055760|
-|Web|url|string|단말 기준 서울 시각|20150716231055760|
-|Web|document_title|string|단말 기준 서울 시각|20150716231055760| 
+|Web|browser_name|string| 브라우저 이름 | |
+|Web|browser_version|string| 브라우저 버전 | |
+|Web|referrer|string| 이전 페이지 URL | |
+|Web|url|string| 현재 페이지 URL | |
+|Web|document_title|string| 현재 페이지 Title (주소창) | | 
 
 <br/>
 
