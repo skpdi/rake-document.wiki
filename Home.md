@@ -33,13 +33,14 @@ Rake는 단말 앱(Android, iOS) 이나 웹(WebApp, Hybrid)에서 로그를 전�
 
 (1) Android
 
-[Rake Android API Usage](https://github.com/skpdi/rake-document/wiki/1.-Rake-Android)  
-[Rake Android Example Project](https://github.com/skpdi/rake-android-example)
+[Rake Android API Usage](https://github.com/skpdi/rake-document/wiki/1.-Rake-Android-(%ED%95%9C%EA%B5%AD%EC%96%B4))  
+[Rake Android Example Project](https://github.com/skpdi/rake-android/tree/master/rake_example)
 
 (2) iPhone
 
-[Rake iPhone API Usage](https://github.com/skpdi/rake-document/wiki/2.-Rake-iPhone)  
-[Rake iPhone Example Project](https://github.com/skpdi/rake-iphone-example)
+[Rake iPhone API Usage](https://github.com/skpdi/rake-document/wiki/2.-Rake-iPhone-(%ED%95%9C%EA%B5%AD%EC%96%B4))  
+[Rake iPhone Example Project(Objective-C)](https://github.com/skpdi/rake-iphone/tree/master/rake-iOS-example-Objc)   
+[Rake iPhone Example Project(Swift3)](https://github.com/skpdi/rake-iphone/tree/master/rake-iOS-example-Swift)
 
 (3) Web (Javascript)
 
