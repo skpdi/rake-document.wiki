@@ -9,3 +9,6 @@
   - [2. Rake iPhone (English)](https://github.com/skpdi/rake-document/wiki/2.-Rake-iPhone-(English))
   - [3. Rake Web (English)](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(English))
 - Release Note
+  - [Rake Android](https://github.com/skpdi/rake-document/wiki/4.-Release-Note:-Rake-Android)
+  - [Rake iOS](https://github.com/skpdi/rake-document/wiki/5.-Release-Note:-Rake-iOS)
+  - [Rake Web(Javascript)](https://github.com/skpdi/rake-document/wiki/6.-Release-Note:-Rake-Javascript)
