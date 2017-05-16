@@ -1,6 +1,6 @@
 - folder1
   - [page1](page1)
 - folder2
-  - [page2](page)
+  - [0. Home (English)](https://github.com/skpdi/rake-document/wiki/0.-Home-(English))
   - [page3](page3)
 - folder3
