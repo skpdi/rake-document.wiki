@@ -1,5 +1,7 @@
 # RakeClient
 
+Read this in other languages: [한국어](https://github.com/skpdi/rake-document/wiki), [English](https://github.com/skpdi/rake-document/wiki/Home-(English))
+
 **Rake** is a *light* library which allows to transfer logs *safely and easily* from a terminal to the server. 
 
 Supports Android/ iOS/ Javascript
