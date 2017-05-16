@@ -1,6 +1,8 @@
 - folder1
   - [page1](page1)
-- folder2
+- English
   - [0. Home (English)](https://github.com/skpdi/rake-document/wiki/0.-Home-(English))
-  - [page3](page3)
-- folder3
+  - [1. Rake Android (English)](https://github.com/skpdi/rake-document/wiki/1.-Rake-Android-(English))
+  - [2. Rake iPhone (English)](https://github.com/skpdi/rake-document/wiki/2.-Rake-iPhone-(English))
+  - [3. Rake Web (English)](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(English))
+- Release Note
