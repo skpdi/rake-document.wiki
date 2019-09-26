@@ -91,3 +91,6 @@ RAKE.create({
 - $OPTIONS 필드에 `isBeacon`을 true로 설정하면, 기본 전송을 `Beacon` 모드로 전송합니다. true 값이지만 지원하지 않는 브라우져(IE)에서는 XDR 혹은 XHR로 전송이 됩니다.
 
 ### 3. Rake API
+`app.bundle.js` 내에서 rake-javascript API 사용법을 설명하겠습니다. 
+- [Shuttle](https://github.com/skpdi/sentinel-document/blob/master/Sentinel-Shuttle.md) 사용법은 [Sentinel Document](https://github.com/skpdi/sentinel-document/wiki/Sentinel-Shuttle) 을 참조해주세요.
+
