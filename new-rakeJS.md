@@ -18,6 +18,8 @@
 > 다른 방법으로는 직접 `device_id` 값을 *shuttle* 에 입력할 수 있습니다. 다만 이 경우 포맷은 `string` 이여야 올바르게 암호화가 됩니다. 예를 들어 `{"device_id_from_web": "48FFAA"}` 는 암호화를 지원하지 않습니다. 
 > (*escaping* 된 값의 경우 가능하나, **권장하지 않습니다**)
 
+- XHR을 지원하지 않는 브라우져를 위해서 XDR 을 이용해 지원합니다. 다만 [XDR Limitation](https://blogs.msdn.microsoft.com/ieinternals/2010/05/13/xdomainrequest-restrictions-limitations-and-workarounds/) 때문에 HTTPS (Rake Server) 로 전송하려면, Client 페이지 또한 HTTPS 여야 합니다.
+
 - 비동기로 로딩되는 스크립트의 사이즈는 브라우저 종류에 따라 다르며 이는 브라우저 호환성을 맞추기 위한 Polyfill 때문입니다.
 
 | 브라우저 종류  | 스크립트 사이즈   |  스크립트 이름         | 
@@ -50,8 +52,6 @@ snippet.init();
 
 - `_$RAKE_ENV` 값을 환경에 맞게 `LIVE` 또는 `DEV` 로 설정해주세요. 기본값은 `LIVE` 입니다.
 - `_$RAKE_MODE`는 RC-JS + α 의 기능을 합니다. 
-  * 현재 3.0.0 에는 `DMP` 기능이 추가되었습니다.
-  ** 헤헤
 - `_$OPTIONS`은 RC-JS에 Option값을 제공하여 동작에 필요한 값을 이용할 수 있습니다.
 
 ```javascript
@@ -64,3 +64,20 @@ snippet.init({
   }
 })
 ```
+
+### 2-3. Snippet 옵션을 통한 RC-JS 기능
+1. DMP 기능 추가
+- `DMP` 기능을 사용하기 위해서 _$RAKE_MODE에 `DMP`를 추가합니다.
+- `DMP` 모듈을 사용시 기본적으로 pixel API를 호출하여 dmpc를 발급 받습니다. 이후 getuid API를 통해서 DMP에서 발급된 dmp_uid를 셔틀 헤더에 포함시킵니다.
+- 자체적으로 도메인의 비실명 쿠키 UID를 운영하고 쿠키 싱크를 사용하는 경우, _$OPTIONS 필드에 2가지 값을 `nid`, `uid`를 넣고, `isCookieSync`을 설정합니다.
+
+  ** isCookieSync: true // 쿠키 싱크 동작 on/off 제어
+  ** nid: '' // 제휴사 식별자
+  ** uid: '' // 제휴사가 관리하는 사용자 식별자
+
+2. Beacon 기능
+- RC-JS는 XDR, XHR을 이용하여 브라우져의 지원 사항에 맞춰서 데이터를 전송합니다.
+- Beacon은 Page 전환 시, 전송 요청이 취소되는 브라우져의 특징을 보안하여 Beacon 으로 전송 시의 로그 전송을 보장합니다.
+- $OPTIONS 필드에 `isBeacon`을 true로 설정하면, 기본 전송을 Beacon 모드로 전송합니다. true 값이지만 지원하지 않는 브라우져(IE)에서는 XDR 혹은 XHR로 전송이 됩니다.
+
+### 3. Rake API
