@@ -36,7 +36,10 @@
 
 [Shuttle](https://github.com/skpdi/sentinel-document/blob/master/Sentinel-Shuttle.md) 을 [Sentinel](http://sentinel.skplanet.com:8080/) 에서 다운받아 `<script>` 태그를 이용해 추가합니다. 이 예제에서는 Shuttle 클래스의 이름이 `MyAppShuttle` 이라 가정하겠습니다.
 
-### 2-1. Snippet 사용방법
+### 2. Snippet
+Snippet 코드를 통해서 비동기로 로딩되는 RC-JS의 동작을 제어할 수 있습니다.
+
+#### 2-1. Snippet 사용방법
 아래 Snippet 코트를 Copy하여 애플리케이션 스크립트 상단에 넣어주세요.
 
 ```javascript
@@ -46,9 +49,8 @@
 snippet.init();
 </script><!-- end RC-JS -->
 ```
-### 2-2. Snippet 옵션
-
-스니펫 코드를 통해서 비동기로 로딩되는 RC-JS의 동작을 제어할 수 있습니다.
+#### 2-2. Snippet 옵션
+Snippet의 옵션을 통해서 RC-JS 동작을 제어합니다.
 
 - `_$RAKE_ENV` 값을 환경에 맞게 `LIVE` 또는 `DEV` 로 설정해주세요. 기본값은 `LIVE` 입니다.
 - `_$RAKE_MODE`는 RC-JS + α 의 기능을 합니다. 
