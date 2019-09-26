@@ -67,7 +67,7 @@ snippet.init({
 })
 ```
 
-### 2-3. Snippet 옵션을 통한 RC-JS 기능
+#### 2-3. Snippet 옵션을 통한 RC-JS 기능
 1. DMP 기능 추가
 - `DMP` 기능을 사용하기 위해서 _$RAKE_MODE에 `DMP`를 추가합니다.
 - `DMP` 모듈을 사용시 기본적으로 pixel API를 호출하여 dmpc를 발급 받습니다. 이후 getuid API를 통해서 DMP에서 발급된 dmp_uid를 셔틀 헤더에 포함시킵니다.
