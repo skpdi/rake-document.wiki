@@ -70,7 +70,15 @@ snippet.init({
 #### 2-3. Snippet 옵션을 통한 RC-JS 기능
 1. DMP 기능 추가
 - `DMP` 기능을 사용하기 위해서 _$RAKE_MODE에 `DMP`를 추가합니다.
-- `DMP` 모듈을 사용시 기본적으로 pixel API를 호출하여 dmpc를 발급 받습니다. 이후 getuid API를 통해서 DMP에서 발급된 dmp_uid를 셔틀 헤더에 포함시킵니다.
+- `DMP` 모듈을 사용시 기본적으로 pixel API를 호출하여 `dmp_uid`를 발급 받습니다. 이후 getuid API를 통해서 `DMP`에서 발급된 `dmp_uid`를 localStorage에 저장합니다.
+- `dmp_uid`를 헤더에 저장하여 보내기 위해서 Rake instance 생성에 반드시 `isDMP`을 넣어야 합니다. (이유: 멀티 인스턴스를 지원하기 때문)
+
+```javascript
+RAKE.create({
+    token: '',
+    isDMP: true
+});
+```
 - 자체적으로 도메인의 비실명 쿠키 UID를 운영하고 쿠키 싱크를 사용하는 경우, _$OPTIONS 필드에 2가지 값을 `nid`, `uid`를 넣고, `isCookieSync`을 설정합니다.
 
   ** isCookieSync: true // 쿠키 싱크 동작 on/off 제어
@@ -79,7 +87,7 @@ snippet.init({
 
 2. Beacon 기능
 - RC-JS는 XDR, XHR을 이용하여 브라우져의 지원 사항에 맞춰서 데이터를 전송합니다.
-- Beacon은 Page 전환 시, 전송 요청이 취소되는 브라우져의 특징을 보안하여 Beacon 으로 전송 시의 로그 전송을 보장합니다.
-- $OPTIONS 필드에 `isBeacon`을 true로 설정하면, 기본 전송을 Beacon 모드로 전송합니다. true 값이지만 지원하지 않는 브라우져(IE)에서는 XDR 혹은 XHR로 전송이 됩니다.
+- `Beacon`은 Page 전환 시, 전송 요청이 취소되는 브라우져의 특징을 보안하여 `Beacon` 으로 전송 시의 로그 전송을 보장합니다.
+- $OPTIONS 필드에 `isBeacon`을 true로 설정하면, 기본 전송을 `Beacon` 모드로 전송합니다. true 값이지만 지원하지 않는 브라우져(IE)에서는 XDR 혹은 XHR로 전송이 됩니다.
 
 ### 3. Rake API
