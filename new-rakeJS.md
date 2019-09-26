@@ -1,1 +1,46 @@
-Test
+## Basics
+
+**아래 내용을 꼭 읽기를 권장합니다**
+
+- rake-javascript (이하 RC-JS) 는 Google Analytics (이하 GA) 와 동일하게 비동기로 로딩되어 page view 또는 custom format 로그를 전송
+- (**중요**) 사용자 환경 구분을 위해 `_$RAKE_ENV` 를 입력받음
+
+| 환경           | `_$RAKE_ENV` 값 | 
+| ------------- |:--------------:|
+| 상용서버로 전송   | `LIVE`         |
+| 개발서버로 전송   | `DEV`          |
+
+
+- [Shuttle](https://github.com/skpdi/sentinel-document/blob/master/Sentinel-Shuttle.md) 은 [Sentinel](http://sentinel.skplanet.com:8080/) 에서 다운받아 사용함 
+- (**중요**) `device_id`, `device_model` 값은 Browser 에서 얻기 불가능하거나 어려우므로 수집하지 않음 ([플랫폼별 자동수집필드](https://github.com/skpdi/rake-document/wiki/0.-Home-(%ED%95%9C%EA%B5%AD%EC%96%B4)#2-%EA%B5%AC%EA%B8%80-%EC%8B%9C%ED%8A%B8%EC%97%90%EC%84%9C-%EC%96%B4%EB%96%A4-%ED%95%84%EB%93%9C%EB%93%A4%EC%9D%B4-%EC%9E%90%EB%8F%99%EC%88%98%EC%A7%91-%EC%BB%AC%EB%9F%BC%EC%9D%B8%EA%B0%80%EC%9A%94))
+
+> WebView 라면 Native 와의 통신을 이용해 `device_id` 값을 가져오거나, 데이터를 Native 로 넘겨 *Android*, *iPhone* 용 Rake 를 이용해 전송할 수 있습니다. 
+> 다른 방법으로는 직접 `device_id` 값을 *shuttle* 에 입력할 수 있습니다. 다만 이 경우 포맷은 `string` 이여야 올바르게 암호화가 됩니다. 예를 들어 `{"device_id_from_web": "48FFAA"}` 는 암호화를 지원하지 않습니다. 
+> (*escaping* 된 값의 경우 가능하나, **권장하지 않습니다**)
+
+- 비동기로 로딩되는 스크립트의 사이즈는 브라우저 종류에 따라 다르며 이는 브라우저 호환성을 맞추기 위한 Polyfill 때문입니다.
+
+| 브라우저 종류  | 스크립트 사이즈   |  스크립트 이름         | 
+| ---------- |:--------------:|:------------------:|
+| Modern     | **25 KB**      | rake.bundle.js     |
+| IE 9, 10   | **25 KB**      | rake.bundle-ie.js  |
+| IE 8       | **47 KB**      | rake.bundle-ie8.js |
+
+## Usage
+
+### 1. Sentinel Shuttle
+
+**Rake** 는 **Sentinel-Shuttle** 과 같이 사용됩니다. **Shuttle** 은 로그 디자이너가 정의한 포맷에 맞게끔 로그를 남길 수 있도록 도와주는 *POJO* (= *DTO*, *VO*) 입니다. 따라서 **Shuttle** 없이는 **Rake** 를 사용할 수 없습니다. 
+
+[Shuttle](https://github.com/skpdi/sentinel-document/blob/master/Sentinel-Shuttle.md) 을 [Sentinel](http://sentinel.skplanet.com:8080/) 에서 다운받아 `<script>` 태그를 이용해 추가합니다. 이 예제에서는 Shuttle 클래스의 이름이 `MyAppShuttle` 이라 가정하겠습니다.
+
+### 2-1. Snippet for Developers
+
+이 섹션은 개발자를 위한 섹션입니다. 단순히 View Log 를 위해 GA 처럼 사용하길 원한다면, [2-2. Snippet for GA Users](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(%ED%95%9C%EA%B5%AD%EC%96%B4)#2-2-snippet-for-ga-users) 를 읽어주세요.
+
+```javascript
+// RC-JS를 비동기로 로딩하는 snippet 입니다.
+<!-- start RC-JS --><script type="text/javascript">
+(function () {function a(r,e,$){return e in r?Object.defineProperty(r,e,{"value":$,"enumerable":!0,"configurable":!0,"writable":!0}):r[e]=$,r}var j=function(e){return e.userAgent.toLowerCase()};var l=function(e){var r=e.userAgent;return"Netscape"===e.appName&&r.indexOf("trident")>-1||r.indexOf("msie")>-1||r.indexOf("edge")>-1};var k=function(e){return e.indexOf("msie")<0?0:parseInt(e.split("msie")[1],10)};var b="RAKE";var f="_$OPTIONS";var g="_$loaded";var i="_$cb";var c="_$RAKE_ENV";var h="_$SV";var d="_$RAKE_MODE";var m=function(e,t){var r=!(arguments.length>2&&arguments[2]!==undefined)||arguments[2],$={};for(var o in e)e.hasOwnProperty(o)&&($[o]=e[o]);for(var n in t)t.hasOwnProperty(n)&&(r?$[n]=t[n]:e[n]=t[n]);return r?$:e};var n="1.0",o="rake.bundle.js",p="rake.bundle-ie8.js",q="rake.bundle-ie.js",e=function(r,e){return{"init":function($){e[h]||(function(){var r,$=arguments.length>0&&arguments[0]!==undefined?arguments[0]:{};m(e,(a(r={},g,!1),a(r,f,$[f]||{}),a(r,d,$[d]||[]),a(r,c,$[c]||"LIVE"),a(r,h,n),a(r,i,function(){}),r),!1)}($),function(){if(!r.getElementById(b)){var $=r.createElement("script"),t=r.getElementsByTagName("script")[0];$.id=b,$.type="text/javascript",$.async=!0,$.src=function(r){var e="DEV"===r?"https://pg.rake.skplanet.com:8443/log/static/js/rake/new/current":"https://rake.skplanet.com:8443/log/static/js/rake/new/current",$=window.navigator,t=$.appName,c=j($),n="".concat(e,"/").concat(o);if(l({"userAgent":c,"appName":t})){var i=k(c);8===i?n="".concat(e,"/").concat(p):i>8&&i<11&&(n="".concat(e,"/").concat(q))}return n}(e[c]),t.parentNode.insertBefore($,t)}}(),function(){if(!e[g])for(var r=["track","flush","create","remove","collect","autoTrack","setServerURL","setServerPort","excludeAutoProperties"],$=function($,t){var c=r[$];e[c]=function(){var r=Array.prototype.slice.call(arguments,0),$=[c];$=$.concat(r),e.push($)}},t=0,c=r.length;t<c;t++)$(t,c)}(),window[b]=e)}}}(document,window[b]||[]);window.snippet=e;})();snippet.init();
+</script><!-- end RC-JS -->
+```
