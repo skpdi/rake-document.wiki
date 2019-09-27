@@ -68,7 +68,7 @@ snippet.init({
 ```
 
 #### 2-3. Snippet 옵션을 통한 RC-JS 기능
-1. DMP 기능 추가
+1) DMP 기능
 - `DMP` 기능을 사용하기 위해서 _$RAKE_MODE에 `DMP`를 추가합니다.
 - `DMP` 모듈을 사용시 기본적으로 pixel API를 호출하여 `dmp_uid`를 발급 받습니다. 이후 getuid API를 통해서 `DMP`에서 발급된 `dmp_uid`를 localStorage에 저장합니다.
 - `dmp_uid`를 헤더에 저장하여 보내기 위해서 Rake instance 생성에 반드시 `isDMP`을 넣어야 합니다. (이유: 멀티 인스턴스를 지원하기 때문)
@@ -85,7 +85,7 @@ RAKE.create({
   * nid: '' // 제휴사 식별자
   * uid: '' // 제휴사가 관리하는 사용자 식별자
 
-2. Beacon 기능
+2) Beacon 기능
 - RC-JS는 XDR, XHR을 이용하여 브라우져의 지원 사항에 맞춰서 데이터를 전송합니다.
 - `Beacon`은 Page 전환 시, 전송 요청이 취소되는 브라우져의 특징을 보안하여 `Beacon` 으로 전송 시의 로그 전송을 보장합니다.
 - $OPTIONS 필드에 `isBeacon`을 true로 설정하면, 기본 전송을 `Beacon` 모드로 전송합니다. true 값이지만 지원하지 않는 브라우져(IE)에서는 XDR 혹은 XHR로 전송이 됩니다.
@@ -94,3 +94,15 @@ RAKE.create({
 `app.bundle.js` 내에서 rake-javascript API 사용법을 설명하겠습니다. 
 - [Shuttle](https://github.com/skpdi/sentinel-document/blob/master/Sentinel-Shuttle.md) 사용법은 [Sentinel Document](https://github.com/skpdi/sentinel-document/wiki/Sentinel-Shuttle) 을 참조해주세요.
 
+- API 사용 전, 셔틀을 인스턴스화하여 payload를 저장합니다.
+```javascript
+<script src="/shuttle/MyAppShuttle.js" />
+
+// shuttle 을 이용해 payload 를 세팅합니다
+const shuttle = new MyAppShuttle(); 
+shuttle.setAction('view')
+shuttle.setPageId('49E-FF01')
+const myPayload = shuttle.getImmutableJSONObject(); 
+```
+
+1) create 
