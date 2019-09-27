@@ -81,9 +81,9 @@ RAKE.create({
 ```
 - 자체적으로 도메인의 비실명 쿠키 UID를 운영하고 쿠키 싱크를 사용하는 경우, _$OPTIONS 필드에 2가지 값을 `nid`, `uid`를 넣고, `isCookieSync`을 설정합니다.
 
-  ** isCookieSync: true // 쿠키 싱크 동작 on/off 제어
-  ** nid: '' // 제휴사 식별자
-  ** uid: '' // 제휴사가 관리하는 사용자 식별자
+  * isCookieSync: true // 쿠키 싱크 동작 on/off 제어
+  * nid: '' // 제휴사 식별자
+  * uid: '' // 제휴사가 관리하는 사용자 식별자
 
 2. Beacon 기능
 - RC-JS는 XDR, XHR을 이용하여 브라우져의 지원 사항에 맞춰서 데이터를 전송합니다.
