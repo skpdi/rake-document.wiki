@@ -130,8 +130,8 @@ RAKE.create({
 | ---------- |:--------------:|:------------------:|:------------------:|
 | shuttle           | 셔틀      | X     |String     |
 | token             | 토큰                 | O    | String     |
-| filters             | URL_INCLUDES_ALL 타입의 필더가 있습니다. 패턴에 있는 문자열과 URL 이 모두 매칭될 경우에만 전송합니다      | X    |Array     |
-| converters             | URL_QUERY_TO_PAYLOAD 는 URL 에 있는 쿼리 문자열을 Header 또는 Body 에 입력합니다. COOKIE_TO_PAYLOAD 값은 쿠키값을 입력합니다.      | X    |Boolean     |
+| filters             | URL_INCLUDES_ALL 타입 + 패턴에 있는 문자열과 URL이 모두 매칭될 경우에만 전송    | X    |Array     |
+| converters             | URL_QUERY_TO_PAYLOAD + URL에 있는 쿼리 문자열을 Header 또는 Body 에 입력, COOKIE_TO_PAYLOAD 값은 쿠키값을 입력     | X    |Boolean     |
 
 - 예제
 ```javascript
@@ -157,8 +157,8 @@ RAKE.autoTrack({
 | ---------- |:--------------:|:------------------:|:------------------:|
 | payload                    | shuttle 을 이용한 payload         | O     | Object     |
 | timeoutAsMillis            | 전송 waiting time      | X    | Number     |
-| successCallback            | 전송이 성공했을때 콜백      | X    | Function     |
-| failureCallback            | 전송이 성공했을때 콜백      | X    | Function     |
+| successCallback            | 전송 성공 시 콜백      | X    | Function     |
+| failureCallback            | 전송 실패 시 콜백      | X    | Function     |
 
 ```javascript
 const shuttle = new MyAppShuttle(); 
@@ -195,8 +195,8 @@ RAKE.track({
 | 키    | 설명   |  필수         | 타입
 | ---------- |:--------------:|:------------------:|:------------------:|
 | timeoutAsMillis            | 전송 waiting 시간  |  X    | Number     |
-| successCallback            | 성공 시 CB        | X    | Function     |
-| failureCallback            | 실패 시 CVB       | X    | Function     |
+| successCallback            | 전송 성공 시 콜백        | X    | Function     |
+| failureCallback            | 전송 실패 시 콜백       | X    | Function     |
 
 ```javascript
 const shuttle = new MyAppShuttle(); 
