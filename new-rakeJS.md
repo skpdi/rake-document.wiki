@@ -108,6 +108,7 @@ const myPayload = shuttle.getImmutableJSONObject();
 1) create
 - Rake 인스턴스를 생성한다.
 - Parameters
+
 | 키    | 설명   |  필수         | 타입
 | ---------- |:--------------:|:------------------:|:------------------:|
 | instanceAlias     | Rake 인스턴스명       | X     |String     |
@@ -124,9 +125,13 @@ RAKE.create({
 2) autoTrack
 - 인스턴스 생성 + 전송 한다.
 - Parameters
+
 | 키    | 설명   |  필수         | 타입
 | ---------- |:--------------:|:------------------:|:------------------:|
-
+| shuttle           | 셔틀      | X     |String     |
+| token             | 토큰                 | O    | String     |
+| filters             | URL_INCLUDES_ALL 타입의 필더가 있습니다. 패턴에 있는 문자열과 URL 이 모두 매칭될 경우에만 전송합니다      | X    |Array     |
+| converters             | URL_QUERY_TO_PAYLOAD 는 URL 에 있는 쿼리 문자열을 Header 또는 Body 에 입력합니다. COOKIE_TO_PAYLOAD 값은 쿠키값을 입력합니다.      | X    |Boolean     |
 
 - 예제
 ```javascript
