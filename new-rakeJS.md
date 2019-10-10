@@ -108,11 +108,11 @@ const myPayload = shuttle.getImmutableJSONObject();
 1) create
 Parameters
 
-| 브라우저 종류  | 스크립트 사이즈   |  스크립트 이름         | 
-| ---------- |:--------------:|:------------------:|
-| Modern     | **25 KB**      | rake.bundle.js     |
-| IE 9, 10   | **25 KB**      | rake.bundle-ie.js  |
-| IE 8       | **47 KB**      | rake.bundle-ie8.js |
+| 브라우저 종류  | 스크립트 사이즈   |  스크립트 이름         | 스크립트 이름1
+| ---------- |:--------------:|:------------------:|:------------------:|
+| Modern     | **25 KB**      | rake.bundle.js     |rake.bundle.js     |
+| IE 9, 10   | **25 KB**      | rake.bundle-ie.js  |rake.bundle.js     |
+| IE 8       | **47 KB**      | rake.bundle-ie8.js |rake.bundle.js     |
 
 | 키  | 설명   |  필수  |    타입    | 
 | ---------- :--------------:|:--------------:|:------------------:|
