@@ -148,3 +148,75 @@ RAKE.autoTrack({
   ]
 });
 ```
+
+3) track
+- 페이로드를 메모리에 적재하고 바로 전송합니다 (track = collect + flush)
+- Parameters
+
+| 키    | 설명   |  필수         | 타입
+| ---------- |:--------------:|:------------------:|:------------------:|
+| payload                    | shuttle 을 이용한 payload         | O     | Object     |
+| timeoutAsMillis            | 전송 waiting time      | X    | Number     |
+| successCallback            | 전송이 성공했을때 콜백      | X    | Function     |
+| failureCallback            | 전송이 성공했을때 콜백      | X    | Function     |
+
+```javascript
+const shuttle = new MyAppShuttle(); 
+shuttle.setAction('view')
+shuttle.setPageId('49E-FF01')
+const myPayload = shuttle.getImmutableJSONObject(); 
+
+// 로그 데이터를 전송하기 전에 setServerPort 로 서버의 port 를 설정할 수 있습니다.
+// port 를 변경하기 원한다면 track(collect + flush) 함수를 호출하기 전(로그 데이터를 전송하기 전)에 setServerPort 를 호출해야 합니다.
+// (setServerPort를 호출하지 않는다면 default port 인 8443 port 를 이용하게 됩니다.)
+RAKE.setServerPort(1234)
+
+RAKE.track({
+  payload: myPayload,
+  timeoutAsMillis: 15000,
+  successCallback: function() { console.log('USER SUCCESS CALLBACK') },
+  failureCallback: function() { console.log('USER FAILURE CALLBACK') }
+})
+```
+
+4) collect
+- 페이로드를 리스트 형태로 메모리에 쌓습니다
+- Parameters
+
+| 키    | 설명   |  필수         | 타입
+| ---------- |:--------------:|:------------------:|:------------------:|
+| instanceAlias      | Rake 인스턴스명                | X     | String     |
+| payload            | shuttle 을 이용한 payload      | O    | Object     |
+
+5) flush
+- 페이로드를 서버에 전송합니다
+- Parameters
+
+| 키    | 설명   |  필수         | 타입
+| ---------- |:--------------:|:------------------:|:------------------:|
+| timeoutAsMillis            | 전송 waiting 시간  |  X    | Number     |
+| successCallback            | 성공 시 CB        | X    | Function     |
+| failureCallback            | 실패 시 CVB       | X    | Function     |
+
+```javascript
+const shuttle = new MyAppShuttle(); 
+
+shuttle.setAction('view')
+shuttle.setPageId('49E-FF01')
+RAKE.collect({
+  payload: myShuttle.getImmutableJSONObject(),
+})
+
+shuttle.setAction('click')
+shuttle.setPageId('SIDEBAR')
+RAKE.collect({
+  payload: myShuttle.getImmutableJSONObject(),
+})
+
+// 전송
+RAKE.flush({
+ timeoutAsMillis: 15000,
+ successCallback: function() { console.log('USER SUCCESS CALLBACK') },
+ failureCallback: function() { console.log('USER FAILURE CALLBACK') }
+})
+```
