@@ -109,6 +109,6 @@ const myPayload = shuttle.getImmutableJSONObject();
 Parameters
 | 키  | 설명   |  필수  |    타입    | 
 | ---------- |:--------------:|:--------------:|:------------------:|
-| instanceAlias    | Rake 인스턴스명    | X   | String         
-| token            | 토큰             | O   | String         
-| isDMP            | DMP 인스턴스 유무  | X   | Boolean        
+| instanceAlias    | Rake 인스턴스명    | X   | String       |  
+| token            | 토큰             | O   | String        | 
+| isDMP            | DMP 인스턴스 유무  | X   | Boolean        |
