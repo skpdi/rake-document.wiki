@@ -108,5 +108,14 @@ const myPayload = shuttle.getImmutableJSONObject();
 1) create
 Parameters
 
+| 브라우저 종류  | 스크립트 사이즈   |  스크립트 이름         | 
+| ---------- |:--------------:|:------------------:|
+| Modern     | **25 KB**      | rake.bundle.js     |
+| IE 9, 10   | **25 KB**      | rake.bundle-ie.js  |
+| IE 8       | **47 KB**      | rake.bundle-ie8.js |
+
 | 키  | 설명   |  필수  |    타입    | 
 | ---------- :--------------:|:--------------:|:------------------:|
+| instanceAlias    | Rake 인스턴스명    | X   | String       |  
+| token            | 토큰             | O   | String        | 
+| isDMP            | DMP 인스턴스 유무  | X   | Boolean        |
