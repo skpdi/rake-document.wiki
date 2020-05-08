@@ -97,9 +97,9 @@ snippet.init({
 #### 3-1 create()
 - Rake 인스턴스를 생성한다.
 - DMP 기능
- - `DMP` 기능을 사용하기 위해서 `snippet.init()` 에 `_$RAKE_MODE: ['DMP']` 를 추가합니다.
- - `DMP` 모듈을 사용 시 PIXEL API를 호출하여 `dmp_uid` 를 발급 받고, 이후 GETUID API를 통해서 `DMP` 에서 발급된 `dmp_uid` 를 localStorage에 저장합니다.
- - localStorage에 저장된 `dmp_uid` 를 Payload의 header에 저장하여 보내기 위해서 Rake Instance 생성 시 `isDMP` 을 넣어야 합니다. (다중 Instance 지원 때문)
+  - `DMP` 기능을 사용하기 위해서 `snippet.init()` 에 `_$RAKE_MODE: ['DMP']` 를 추가합니다.
+  - `DMP` 모듈을 사용 시 PIXEL API를 호출하여 `dmp_uid` 를 발급 받고, 이후 GETUID API를 통해서 `DMP` 에서 발급된 `dmp_uid` 를 localStorage에 저장합니다.
+  - localStorage에 저장된 `dmp_uid` 를 Payload의 header에 저장하여 보내기 위해서 Rake Instance 생성 시 `isDMP` 을 넣어야 합니다. (다중 Instance 지원 때문)
 - Parameters
 
 | 키            | 설명                                                                                             | 필수 | 타입      |
@@ -229,7 +229,7 @@ RAKE.track({
 #### 3-4 collect()
 - Payload를 리스트 형태로 메모리(localStorage)에 적재합니다. (전송 실패 및 유실 방지용)
 - DMP 기능
- - create() 생성 시 `isDMP: true` 이면, localStorage에 저장된 `dmp_uid` 를 header의 `dmpc` 에 설정
+  - create() 생성 시 `isDMP: true` 이면, localStorage에 저장된 `dmp_uid` 를 header의 `dmpc` 에 설정
 - Parameters
 
 | 키              | 설명                                                                                             | 필수 | 타입      |
