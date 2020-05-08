@@ -10,7 +10,7 @@
 | 상용서버로 전송   | `LIVE`          |
 | 개발서버로 전송   | `DEV`           |
 
-- [Shuttle](https://github.com/skpdi/sentinel-document/blob/master/Sentinel-Shuttle.md) 은 [Sentinel](https://sentinel.skplanet.com:9091/) 에서 다운받아 사용합니다.
+- [Shuttle](https://github.com/skpdi/sentinel-document/wiki/Sentinel-Shuttle) 은 [Sentinel](https://sentinel.skplanet.com:9091/) 에서 다운받아 사용합니다.
 - (**중요**) `device_id`, `device_model` 값은 브라우저에서 얻기 불가능하거나 어려워 수집하지 않습니다. ([플랫폼별 자동수집필드](https://github.com/skpdi/rake-document/wiki/0.-Home-(%ED%95%9C%EA%B5%AD%EC%96%B4)#2-%EA%B5%AC%EA%B8%80-%EC%8B%9C%ED%8A%B8%EC%97%90%EC%84%9C-%EC%96%B4%EB%96%A4-%ED%95%84%EB%93%9C%EB%93%A4%EC%9D%B4-%EC%9E%90%EB%8F%99%EC%88%98%EC%A7%91-%EC%BB%AC%EB%9F%BC%EC%9D%B8%EA%B0%80%EC%9A%94))
 
 > WebView라면 Native와의 통신을 이용해 `device_id` 값을 가져오거나, 데이터를 Native로 넘겨 *Android*, *iPhone* 용 Rake를 이용해 전송할 수 있습니다.
@@ -30,7 +30,7 @@
 ## Usage
 ### 1. Sentinel Shuttle
 - **Rake** 는 **Sentinel-Shuttle** 과 같이 사용됩니다. **Shuttle** 은 로그 디자이너가 정의한 포맷에 맞게 로그를 남길 수 있도록 도와주는 *POJO* (= *DTO*, *VO*) 입니다. 따라서 **Shuttle** 없이는 **Rake** 를 사용할 수 없습니다.
-- [Shuttle](https://github.com/skpdi/sentinel-document/blob/master/Sentinel-Shuttle.md) 을 [Sentinel](https://sentinel.skplanet.com:9091/) 에서 다운받아 `<script>` 태그를 이용해 추가합니다. 이 예제에서는 Shuttle 클래스의 이름을 `MyAppShuttle` 이라 가정하겠습니다.
+- Shuttle을 Sentinel에서 다운받아 `<script>` 태그를 이용해 추가합니다. 이 예제에서는 Shuttle 클래스의 이름을 `MyAppShuttle` 이라 가정하겠습니다.
 
 ### 2. Snippet
 - Snippet 코드를 통해서 비동기로 로딩되는 RC-JS의 동작을 제어할 수 있습니다.
@@ -92,7 +92,7 @@ snippet.init({
 - `Beacon` 전송 시 `successCallback`, `failureCallback`, `timeoutAsMillis` 비활성 됩니다.
 
 ### 3. Rake API
-- [Shuttle](https://github.com/skpdi/sentinel-document/blob/master/Sentinel-Shuttle.md) 사용법은 [Sentinel Document](https://github.com/skpdi/sentinel-document/wiki/Sentinel-Shuttle) 을 참조해주세요.
+- Shuttle 사용법은 [Sentinel Document](https://github.com/skpdi/sentinel-document/wiki/Sentinel-Shuttle) 을 참조해주세요.
 
 #### 3-1 create()
 - Rake 인스턴스를 생성한다.
