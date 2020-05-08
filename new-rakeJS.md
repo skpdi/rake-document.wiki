@@ -196,7 +196,7 @@ RAKE.autoTrack({
 ```
 
 #### 3-3 track()
-- Payload를 메모리에 적재하고 바로 전송합니다. (1건씩 처리용, collect() + flush() 기능)
+- Payload를 메모리(localStorage)에 적재하고 바로 전송합니다. (1건씩 처리용, collect() + flush() 기능)
 - Parameters
 
 | 키              | 설명                                                                                             | 필수 | 타입      |
@@ -261,7 +261,8 @@ RAKE.collect({
 ```
 
 #### 3-5 flush()
-- Payload를 서버에 전송합니다
+- 리스트 형태로 메모리(localStorage)에 적재된 Payload를 서버에 전송합니다.
+- 전송 실패시 메모리에 재적재합니다. (메모리 적재 사이즈: 100개)
 - Parameters
 
 | 키              | 설명                                                                                             | 필수 | 타입      |
