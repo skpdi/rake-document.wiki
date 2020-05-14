@@ -1,5 +1,5 @@
 
-_Read this in other languages: [한국어](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(%ED%95%9C%EA%B5%AD%EC%96%B4)), [English](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(English))_
+_Read this in other languages: [한국어](https://github.com/skpdi/rake-document/wiki/Z.-(Deprecated)-Rake-Web-v1.x-(한국어)), [English]((https://github.com/skpdi/rake-document/wiki/Z.-(Deprecated)-Rake-Web-v1.x-(English))_
 
 ***
 
@@ -260,4 +260,4 @@ RAKE.flush({
 ### API Docs
 
 - [API Docs for 2.0.0](https://skpdi.github.io/rake-javascript/module-rake_Container.html)
-- [API Docs for 1.0 ~ 1.5 (old version)](https://github.com/skpdi/rake-document/wiki/Z.-(Deprecated)-Rake-Web-v1.x-(한국어))
+- [API Docs for 1.0 ~ 1.5 (old version)](https://github.com/skpdi/rake-document/wiki/Z.-(Deprecated)-Rake-Web-v1.x-(한국어))
