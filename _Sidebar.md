@@ -7,7 +7,6 @@
   - [0. Home (English)](https://github.com/skpdi/rake-document/wiki/0.-Home-(English))
   - [1. Rake Android (English)](https://github.com/skpdi/rake-document/wiki/1.-Rake-Android-(English))
   - [2. Rake iPhone (English)](https://github.com/skpdi/rake-document/wiki/2.-Rake-iPhone-(English))
-  - [3. Rake Web (English)](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(English))
 - Release Note(Eng)
   - [0. Rake Android](https://github.com/skpdi/rake-document/wiki/4.-Release-Note:-Rake-Android)
   - [1. Rake iPhone](https://github.com/skpdi/rake-document/wiki/5.-Release-Note:-Rake-iOS)
