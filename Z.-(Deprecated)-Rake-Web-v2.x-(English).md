@@ -6,17 +6,6 @@ _Read this in other languages: [한국어](https://github.com/skpdi/rake-documen
 ## Rake-Java script
 
  This document is an instruction for the newest version of rake-javascript ([rake-javascript 2.0.0](https://github.com/skpdi/rake-javascript)).
- 
-<br/>
-
-- [Basics](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(English)#basics)
-- [Usage: 1. Sentinel Shuttle](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(English)#1-sentinel-shuttle)
-- [Usage: 2-1. Snippet for Developers](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(English)#2-1-snippet-for-developers)
-- [Usage: 2-2. Snippet for GA Users](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(English)#2-2-snippet-for-ga-users)
-- [Usage: 3. API](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(English)#3-api-usage)
-- [Docs](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web#api-docs)
-
-<br/>
 
 ## Basics
 
