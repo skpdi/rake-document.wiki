@@ -1,5 +1,5 @@
 
-_Read this in other languages: [한국어](https://github.com/skpdi/rake-document/wiki/Z.-(Deprecated)-Rake-Web-v1.x-(한국어)), [English]((https://github.com/skpdi/rake-document/wiki/Z.-(Deprecated)-Rake-Web-v1.x-(English))_
+_Read this in other languages: [한국어](https://github.com/skpdi/rake-document/wiki/Z.-(Deprecated)-Rake-Web-v2.x-(한국어)), [English](https://github.com/skpdi/rake-document/wiki/Z.-(Deprecated)-Rake-Web-v2.x-(English))_
 
 ***
 
