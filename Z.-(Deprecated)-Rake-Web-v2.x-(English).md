@@ -259,4 +259,4 @@ RAKE.flush({
 ### API Docs
 
 - [API Docs for 2.0.0](https://skpdi.github.io/rake-javascript/module-rake_Container.html)
-- [API Docs for 1.0 ~ 1.5 (old version)](https://github.com/skpdi/rake-document/wiki/Z.-(Depreacted)-Rake-Javascript-(1.0-~-1.5))
+- [API Docs for 1.0 ~ 1.5 (old version)](https://github.com/skpdi/rake-document/wiki/Z.-(Deprecated)-Rake-Web-v1.x-(한국어))
