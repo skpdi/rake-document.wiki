@@ -7,15 +7,6 @@ _Read this in other languages: [한국어](https://github.com/skpdi/rake-documen
 
 <br/>
 
-- [Basics](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(%ED%95%9C%EA%B5%AD%EC%96%B4)#basics)
-- [Usage: 1. Sentinel Shuttle](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(%ED%95%9C%EA%B5%AD%EC%96%B4)#1-sentinel-shuttle)
-- [Usage: 2-1. Snippet for Developers](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(%ED%95%9C%EA%B5%AD%EC%96%B4)#2-1-snippet-for-developers)
-- [Usage: 2-2. Snippet for GA Users](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(%ED%95%9C%EA%B5%AD%EC%96%B4)#2-2-snippet-for-ga-users)
-- [Usage: 3. API](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web-(%ED%95%9C%EA%B5%AD%EC%96%B4)#3-api-usage)
-- [Docs](https://github.com/skpdi/rake-document/wiki/3.-Rake-Web#api-docs)
-
-<br/>
-
 ## Basics
 
 **아래 내용을 꼭 읽기를 권장합니다**
