@@ -6,7 +6,7 @@ _Read this in other languages: [한국어](https://github.com/skpdi/rake-documen
 
 # Rake-Android
 
-This document is an instruction for the newest **Rake-Android** version ([rake-android-0.7.0.jar](https://github.com/skpdi/rake-android/blob/master/release/jar/rake-android-0.7.0.jar)).
+This document is an instruction for the newest **Rake-Android** version (rake-android-0.7.0.jar).
 
 ## Prerequisites
 - Rake android is jar library.
@@ -19,7 +19,7 @@ This document is an instruction for the newest **Rake-Android** version ([rake-a
 
 ## Step 1: Include shuttle jar file
 
-Download the **Sentinel-Shuttle**`jar` file from the _Sentinel_ website and add the file to `libs` folder. Please refer to [here](https://github.com/skpdi/sentinel-document/wiki/Sentinel-Shuttle) for the Shuttle instruction.
+Download the **Sentinel-Shuttle**`jar` file from the _Sentinel_ website and add the file to `libs` folder. Please refer to [here] for the Shuttle instruction.
 
 ## Step 2: Include rake android library
 
